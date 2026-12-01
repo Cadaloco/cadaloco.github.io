@@ -511,14 +511,14 @@ p {
   mask-composite: add;
 }
 
-.clients {
+.logo-bar {
   position: relative;
   z-index: 2;
   background: var(--paper);
   padding: 2.7rem 0 2.3rem;
 }
 
-.clients h2 {
+.logo-bar h2 {
   margin: 0 0 1.9rem;
   font-size: clamp(2.15rem, 3.1vw, 2.85rem);
   line-height: 0.96;
@@ -526,19 +526,19 @@ p {
   white-space: nowrap;
 }
 
-.clients-marquee {
+.logo-marquee {
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 
-.clients-track {
+.logo-track {
   display: flex;
   width: max-content;
-  animation: clients-pass 46s linear infinite;
+  animation: logo-pass 46s linear infinite;
 }
 
-.clients-row {
+.logo-row {
   display: flex;
   align-items: center;
   gap: 4.8rem;
@@ -547,22 +547,26 @@ p {
   list-style: none;
 }
 
-.clients-row li {
+.logo-row li {
   display: flex;
   flex: none;
   align-items: center;
 }
 
-.clients-row img {
+.logo-row img {
   height: 3.35rem;
   width: auto;
   max-width: none;
   object-fit: contain;
 }
 
-@keyframes clients-pass {
+@keyframes logo-pass {
   from { translate: 0 0; }
   to { translate: -50% 0; }
+}
+
+.allies .logo-track {
+  animation-duration: 51s;
 }
 
 .promos {
@@ -1538,20 +1542,20 @@ button[type="submit"]:hover {
     padding-top: 1.15rem;
   }
 
-  .clients {
+  .logo-bar {
     padding: 2rem 0 1.7rem;
   }
 
-  .clients h2 {
+  .logo-bar h2 {
     margin-bottom: 1.45rem;
   }
 
-  .clients-row {
+  .logo-row {
     gap: 3.2rem;
     padding-right: 3.2rem;
   }
 
-  .clients-row img {
+  .logo-row img {
     height: 2.45rem;
   }
 
@@ -3423,15 +3427,15 @@ button[type="submit"]:hover {
     scroll-behavior: auto;
   }
 
-  .clients-track {
+  .logo-track {
     animation: none;
   }
 
-  .clients-row[aria-hidden="true"] {
+  .logo-row[aria-hidden="true"] {
     display: none;
   }
 
-  .clients-marquee {
+  .logo-marquee {
     overflow-x: auto;
   }
 
