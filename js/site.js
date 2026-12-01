@@ -62,7 +62,7 @@ if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    const who = data.get("contacto") === "daniel" ? "573102565789" : "573113620406";
+    const who = "573113620406";
     const org = data.get("organizacion");
     const lines = [
       org ? `Hola, soy ${data.get("nombre")} de ${org}.` : `Hola, soy ${data.get("nombre")}.`,
