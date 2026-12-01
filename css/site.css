@@ -1761,6 +1761,8 @@ button[type="submit"]:hover {
     width: 11rem;
     height: 11rem;
     left: -1.4rem;
+    top: 50%;
+    transform: translateY(-50%);
   }
 
   .gift-frame img {
@@ -1806,6 +1808,7 @@ button[type="submit"]:hover {
 
   .pacto-logo {
     width: 4.4rem;
+    align-self: flex-end;
   }
 }
 
