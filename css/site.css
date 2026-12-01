@@ -519,18 +519,10 @@ p {
 }
 
 .clients h2 {
-  justify-content: center;
-  margin: 0 0 1.35rem;
-  color: var(--rust);
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.2;
-}
-
-[data-animate] .clients h2.eyebrow::after {
-  scale: 1 1;
+  margin: 0 0 1.15rem;
+  font-size: clamp(2.15rem, 3.1vw, 2.85rem);
+  line-height: 0.96;
+  text-align: center;
 }
 
 .clients-marquee {
@@ -1554,8 +1546,7 @@ button[type="submit"]:hover {
   }
 
   .clients h2 {
-    margin-bottom: 1rem;
-    letter-spacing: 0.12em;
+    margin-bottom: 0.9rem;
   }
 
   .clients-row {
