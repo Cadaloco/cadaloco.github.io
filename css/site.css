@@ -1738,6 +1738,10 @@ button[type="submit"]:hover {
     padding-right: 0;
   }
 
+  .regalos-home {
+    padding-bottom: 1.5rem;
+  }
+
   .regalos-home .wrap {
     padding-right: 0;
   }
@@ -1750,6 +1754,7 @@ button[type="submit"]:hover {
     width: 100%;
     margin-right: 0;
     justify-self: end;
+    min-height: 0;
   }
 
   .gift-frame::before {
