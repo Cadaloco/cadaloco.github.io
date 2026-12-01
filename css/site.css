@@ -565,6 +565,10 @@ p {
   to { translate: -50% 0; }
 }
 
+.allies {
+  background: #f4e7d6;
+}
+
 .allies .logo-track {
   animation-duration: 51s;
 }
