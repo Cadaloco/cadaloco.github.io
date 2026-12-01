@@ -618,8 +618,7 @@ p {
 
 .shot-man img {
   height: 13.2rem;
-  object-position: center 18%;
-  filter: grayscale(1) contrast(1.08);
+  object-position: center 42%;
 }
 
 .seal {
@@ -771,7 +770,7 @@ p {
   width: 100%;
   height: 26rem;
   object-fit: cover;
-  object-position: center 58%;
+  object-position: center 62%;
   border-radius: 46% 0 0 46% / 80% 0 0 80%;
 }
 
