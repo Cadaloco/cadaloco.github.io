@@ -2452,8 +2452,8 @@ button[type="submit"]:hover {
 }
 
 .value-ico .handshake {
-  width: 1.7rem;
-  height: 1.22rem;
+  width: 1.35rem;
+  height: 0.97rem;
   background: #c4552a;
   -webkit-mask: url("../assets/icon-comercio.png") center / contain no-repeat;
   mask: url("../assets/icon-comercio.png") center / contain no-repeat;
