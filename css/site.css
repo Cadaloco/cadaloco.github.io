@@ -2679,25 +2679,9 @@ button[type="submit"]:hover {
   font-size: 0.92rem;
 }
 
-.quote-branch {
-  position: absolute;
-  right: -2.4rem;
-  bottom: -2.2rem;
-  width: 11rem;
-  height: auto;
-  pointer-events: none;
-}
-
 @media (max-width: 980px) {
   .quote-grid {
     grid-template-columns: 1fr;
-  }
-
-  .quote-branch {
-    position: static;
-    justify-self: end;
-    width: 9rem;
-    margin-top: -1.5rem;
   }
 }
 
@@ -2769,21 +2753,11 @@ button[type="submit"]:hover {
   scale: var(--disk);
 }
 
-.quote-branch {
-  transform-origin: 80% 0;
-  animation: sway-left 8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
-}
-
 @keyframes rise-in {
   from {
     opacity: 0;
     transform: translateY(1.15rem);
   }
-}
-
-@keyframes sway-left {
-  from { transform: rotate(-2.2deg); }
-  to { transform: rotate(2.4deg); }
 }
 
 @property --disk {
@@ -3046,8 +3020,7 @@ button[type="submit"]:hover {
   .hero-copy h1,
   .hero-copy p,
   .hero-copy .btn,
-  .hero-photo,
-  .quote-branch {
+  .hero-photo {
     animation: none;
   }
 }
