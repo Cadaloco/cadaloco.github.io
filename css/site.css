@@ -538,10 +538,6 @@ p {
   animation: clients-pass 46s linear infinite;
 }
 
-.clients:hover .clients-track {
-  animation-play-state: paused;
-}
-
 .clients-row {
   display: flex;
   align-items: center;
