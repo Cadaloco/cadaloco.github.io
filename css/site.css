@@ -511,10 +511,57 @@ p {
   mask-composite: add;
 }
 
+.clients {
+  position: relative;
+  z-index: 2;
+  background: var(--paper);
+  padding: 1.45rem 0 0.15rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.clients-track {
+  display: flex;
+  width: max-content;
+  animation: clients-pass 46s linear infinite;
+}
+
+.clients:hover .clients-track {
+  animation-play-state: paused;
+}
+
+.clients-row {
+  display: flex;
+  align-items: center;
+  gap: 3.6rem;
+  margin: 0;
+  padding: 0 1.8rem 0 0;
+  list-style: none;
+}
+
+.clients-row li {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.clients-row img {
+  height: 3.35rem;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+@keyframes clients-pass {
+  from { translate: 0 0; }
+  to { translate: -50% 0; }
+}
+
 .promos {
   position: relative;
   z-index: 2;
-  padding: 2.6rem 0 0.2rem;
+  padding: 1.45rem 0 0.2rem;
   background: var(--paper);
 }
 
@@ -1481,7 +1528,20 @@ button[type="submit"]:hover {
   }
 
   .promos {
-    padding-top: 1.8rem;
+    padding-top: 1.15rem;
+  }
+
+  .clients {
+    padding: 1.15rem 0 0.1rem;
+  }
+
+  .clients-row {
+    gap: 2.3rem;
+    padding-right: 2.3rem;
+  }
+
+  .clients-row img {
+    height: 2.45rem;
   }
 
   .promos-grid {
@@ -3350,6 +3410,18 @@ button[type="submit"]:hover {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .clients-track {
+    animation: none;
+  }
+
+  .clients-row[aria-hidden="true"] {
+    display: none;
+  }
+
+  .clients {
+    overflow-x: auto;
   }
 
   .site-header .brand,
