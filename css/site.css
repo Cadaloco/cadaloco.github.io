@@ -523,6 +523,9 @@ p {
   grid-template-columns: minmax(16.5rem, 0.95fr) repeat(3, minmax(0, 1fr));
   gap: 0.9rem 1rem;
   align-items: center;
+  padding: 1.35rem 1.15rem 1.2rem;
+  border-radius: 1.7rem;
+  background: #f4e7d6;
 }
 
 .promos-copy .eyebrow {
@@ -550,7 +553,7 @@ p {
   height: 100%;
   padding: 0.65rem 0.65rem 1rem;
   border-radius: 1.2rem;
-  background: #fff8f1;
+  background: #fffaf6;
   color: inherit;
   text-align: center;
   text-decoration: none;
@@ -1324,6 +1327,10 @@ button[type="submit"]:hover {
 
   .promos {
     padding-top: 1.8rem;
+  }
+
+  .promos-grid {
+    padding: 1.05rem 0.85rem 0.95rem;
   }
 
   .promo-shot {
