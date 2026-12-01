@@ -519,7 +519,7 @@ p {
 }
 
 .clients h2 {
-  margin: 0 0 1.15rem;
+  margin: 0 0 1.9rem;
   font-size: clamp(2.15rem, 3.1vw, 2.85rem);
   line-height: 0.96;
   text-align: center;
@@ -1547,7 +1547,7 @@ button[type="submit"]:hover {
   }
 
   .clients h2 {
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.45rem;
   }
 
   .clients-row {
