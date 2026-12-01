@@ -906,6 +906,163 @@ p {
   border-radius: 46% 0 0 46% / 80% 0 0 80%;
 }
 
+.pacto {
+  padding: 0.6rem 0 3.4rem;
+}
+
+.pacto-grid {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.94fr) minmax(22rem, 1.06fr);
+  gap: 1.15rem 1.35rem;
+  align-items: stretch;
+}
+
+.pacto-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pacto-copy h2 {
+  max-width: 22ch;
+  font-size: clamp(2.05rem, 2.7vw, 2.85rem);
+  line-height: 0.98;
+}
+
+.pacto-copy p {
+  max-width: 36ch;
+  margin-top: 0.85rem;
+  color: var(--text);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.pacto-copy strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.pacto-photo {
+  margin: auto 0 0;
+}
+
+.pacto-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.05rem;
+  object-fit: cover;
+}
+
+.pacto-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pacto-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 9.4rem;
+  padding: 0.95rem 2.35rem 0.95rem 1rem;
+  border: 1px solid rgba(90, 48, 24, 0.12);
+  border-radius: 1.05rem;
+  background: #f7f2e4;
+}
+
+.pacto-ornament {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  pointer-events: none;
+}
+
+.pacto-kicker {
+  position: relative;
+  margin: 0;
+  color: #a15a38;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.pacto-card h3 {
+  position: relative;
+  margin-top: 0.28rem;
+  font-size: 1.28rem;
+  line-height: 1.05;
+}
+
+.pacto-card p:last-child {
+  position: relative;
+  max-width: 28ch;
+  margin-top: 0.4rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.pacto-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-top: 0.35rem;
+}
+
+.pacto-ods {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+}
+
+.pacto-ods p {
+  margin-right: 0.2rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.pacto-ods ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pacto-ods li {
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: #24160f;
+  color: #f6efe6;
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.pacto-sign {
+  margin-top: 0.85rem;
+  color: #8a7b72;
+  font-size: 0.86rem;
+}
+
+.pacto-logo {
+  width: 5.1rem;
+  height: auto;
+  flex: none;
+}
+
 .site-footer {
   background: var(--ink);
   color: #f6efe6;
@@ -1536,6 +1693,35 @@ button[type="submit"]:hover {
 
   .collage {
     min-height: 22rem;
+  }
+
+  .pacto {
+    padding-top: 0.2rem;
+  }
+
+  .pacto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pacto-photo {
+    margin-top: 1rem;
+  }
+
+  .pacto-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .pacto-card {
+    min-height: 0;
+  }
+
+  .pacto-foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pacto-logo {
+    width: 4.4rem;
   }
 }
 
@@ -3016,6 +3202,8 @@ button[type="submit"]:hover {
   [data-animate] :is(
     .orbit,
     .promo-card,
+    .pacto-card,
+    .pacto-photo,
     .shot-land,
     .shot-man,
     .offer,
@@ -3048,6 +3236,8 @@ button[type="submit"]:hover {
   [data-animate] :is(
     .orbit,
     .promo-card,
+    .pacto-card,
+    .pacto-photo,
     .shot-land,
     .shot-man,
     .offer,

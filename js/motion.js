@@ -141,6 +141,9 @@
   copyBlock(document.querySelector(".origin-card"));
   copyBlock(document.querySelector(".regalos-home .wrap > div:first-child"));
   each(".gift-frame");
+  copyBlock(document.querySelector(".pacto-copy"));
+  each(".pacto-card, .pacto-photo");
+  copyBlock(document.querySelector(".pacto-foot"));
   copyBlock(document.querySelector(".footer-row"), null, true);
   copyBlock(document.querySelector(".house-top > div:first-child"));
   each(".house-still img");
