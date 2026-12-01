@@ -2158,6 +2158,14 @@ button[type="submit"]:hover {
   height: 7.4rem;
 }
 
+.station.wide img.crop-arte {
+  object-position: center 42%;
+}
+
+.station.wide img.crop-autor {
+  object-position: center 32%;
+}
+
 .round-go {
   display: grid;
   width: 2.45rem;
