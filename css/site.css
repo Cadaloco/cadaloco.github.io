@@ -588,9 +588,7 @@ p {
 }
 
 .shot-station img {
-  object-fit: contain;
-  object-position: center;
-  background: #f6efe6;
+  object-position: center 62%;
 }
 
 .promo-mark {
