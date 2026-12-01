@@ -134,6 +134,8 @@
   copyBlock(document.querySelector(".port-head"), ":scope > div > *, :scope > .port-copy");
   each(".orbit");
   copyBlock(document.querySelector(".wave-copy"));
+  copyBlock(document.querySelector(".promos-copy"));
+  each(".promo-card");
   copyBlock(document.querySelector(".historia .wrap > div:first-child"));
   each(".shot-land, .shot-man");
   copyBlock(document.querySelector(".origin-card"));
