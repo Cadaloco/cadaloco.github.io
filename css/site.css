@@ -652,11 +652,22 @@ p {
 }
 
 .promo-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: auto;
   padding: 0;
   border: 0;
   background: transparent;
   overflow: visible;
+}
+
+.promo-dialog .promo-dots {
+  margin-top: 1.15rem;
+}
+
+body:has(.promo-dialog[open]) .promo-carousel .promo-dots {
+  visibility: hidden;
 }
 
 .promo-dialog::backdrop {
@@ -680,7 +691,7 @@ p {
   width: auto;
   height: auto;
   max-width: min(92vw, 40rem);
-  max-height: 86vh;
+  max-height: calc(86vh - 2.6rem);
   border-radius: 1rem;
 }
 
