@@ -149,4 +149,29 @@ if (promoCarousel) {
   promoCarousel.querySelector("[data-promo-next]").addEventListener("click", () => go(1));
   window.addEventListener("resize", () => place(false));
   place(false);
+
+  const dialog = promoCarousel.closest(".promos").querySelector("[data-promo-dialog]");
+  const dialogImage = dialog.querySelector("img");
+  const closeDialog = () => {
+    if (dialog.open) dialog.close();
+  };
+  track.addEventListener("click", (event) => {
+    const anchor = event.target.closest("a");
+    if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    const image = anchor.querySelector("img");
+    dialogImage.src = image.currentSrc || image.src;
+    dialogImage.alt = image.alt;
+    dialog.showModal();
+  });
+  dialog.querySelector("[data-promo-close]").addEventListener("click", closeDialog);
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeDialog();
+  });
+  dialog.addEventListener("close", () => {
+    dialogImage.removeAttribute("src");
+  });
 }
