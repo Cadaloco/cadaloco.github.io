@@ -90,7 +90,7 @@ const promoCarousel = document.querySelector("[data-promo-carousel]");
 if (promoCarousel) {
   const track = promoCarousel.querySelector(".promo-track");
   const viewport = promoCarousel.querySelector(".promo-viewport");
-  const count = promoCarousel.querySelector("[data-promo-count]");
+  const dots = [...promoCarousel.querySelectorAll("[data-promo-dots] button")];
   const originals = [...track.querySelectorAll(".promo-slide")];
   const total = originals.length;
   const clone = (slide) => {
@@ -118,9 +118,12 @@ if (promoCarousel) {
     track.style.transition = motion ? "translate 0.45s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
     track.style.translate = `${-index * (slideWidth + gap)}px 0`;
     const left = (index - 1 + total) % total;
-    count.textContent = view === 1
-      ? `${left + 1} / ${total}`
-      : `${left + 1} – ${((left + 1) % total) + 1} / ${total}`;
+    dots.forEach((dot, dotIndex) => {
+      const current = dotIndex === left;
+      dot.classList.toggle("is-current", current);
+      if (current) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
     slides.forEach((slide, slideIndex) => {
       const visible = slideIndex >= index && slideIndex < index + view;
       slide.inert = !visible;
@@ -147,6 +150,16 @@ if (promoCarousel) {
 
   promoCarousel.querySelector("[data-promo-prev]").addEventListener("click", () => go(-1));
   promoCarousel.querySelector("[data-promo-next]").addEventListener("click", () => go(1));
+  dots.forEach((dot, dotIndex) => {
+    dot.addEventListener("click", () => {
+      window.clearTimeout(settleTimer);
+      const before = index;
+      settle();
+      if (index !== before) void track.offsetWidth;
+      index = dotIndex + 1;
+      place(true);
+    });
+  });
   window.addEventListener("resize", () => place(false));
   place(false);
 

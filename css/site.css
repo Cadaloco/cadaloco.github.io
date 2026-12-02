@@ -756,12 +756,35 @@ p {
   stroke-linejoin: round;
 }
 
-.promo-count {
-  margin: 0.75rem 0 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-align: center;
+.promo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+  margin: 0.85rem 0 0;
+}
+
+.promo-dots button {
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.promo-dots button::before {
+  content: "";
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #c5beb8;
+}
+
+.promo-dots button.is-current::before {
+  background: var(--rust);
 }
 
 .historia {
