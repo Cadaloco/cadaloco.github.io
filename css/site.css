@@ -606,6 +606,7 @@ p {
 
 .promos-copy .btn {
   margin-top: 1.15rem;
+  white-space: nowrap;
 }
 
 .promo-carousel {
