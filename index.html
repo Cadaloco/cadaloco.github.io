@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&family=Outfit:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/site.css?v=131" />
+    <link rel="stylesheet" href="css/site.css?v=136" />
   </head>
   <body class="home" data-animate>
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -173,38 +173,46 @@
             <p>Disfruta productos y experiencias seleccionadas con beneficios por tiempo limitado.</p>
             <a class="btn" href="cotizar.html">Ver promociones →</a>
           </div>
-          <a class="promo-card" href="proveeduria.html">
-            <span class="promo-shot shot-bag">
-              <img src="assets/catalog/cafe-origen-250.jpg" alt="Bolsa de café de origen Cada Loco, 250 gramos." />
-              <span class="promo-mark">
-                <svg class="promo-rays" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3v7M32 54v7M3 32h7M54 32h7M11 11l5 5M48 48l5 5M53 11l-5 5M16 48l-5 5" /></svg>
-                <span class="promo-badge">-15%</span>
-              </span>
-            </span>
-            <strong>Café de origen</strong>
-            <span class="promo-note">Selección especial en cafés de temporada.</span>
-          </a>
-          <a class="promo-card" href="regalos.html">
-            <span class="promo-shot shot-gift">
-              <img src="assets/promo-regalos.jpg?v=1" alt="Bolsas de regalo de la Universidad de los Andes, con lazos lila." />
-              <span class="promo-mark">
-                <span class="promo-badge">2x1</span>
-              </span>
-            </span>
-            <strong>Regalos corporativos</strong>
-            <span class="promo-note">En referencias seleccionadas.</span>
-          </a>
-          <a class="promo-card" href="eventos.html">
-            <span class="promo-shot shot-station">
-              <img src="assets/promo-estacion.jpg?v=1" alt="Estación de café con galletas, greca y bolsas de Cada Loco." />
-              <span class="promo-mark">
-                <svg class="promo-rays" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3v7M32 54v7M3 32h7M54 32h7M11 11l5 5M48 48l5 5M53 11l-5 5M16 48l-5 5" /></svg>
-                <span class="promo-badge">-10%</span>
-              </span>
-            </span>
-            <strong>Estación Cada Loco</strong>
-            <span class="promo-note">Descuento en la reserva de tu próxima estación.</span>
-          </a>
+          <div class="promo-carousel" data-promo-carousel>
+            <div class="promo-stage">
+              <button type="button" class="promo-arrow" data-promo-prev aria-label="Promoción anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+              </button>
+              <div class="promo-viewport">
+                <div class="promo-track">
+                  <figure class="promo-slide">
+                    <a href="cotizar.html?linea=Regalos%20con%20sentido">
+                      <img src="assets/promos/angel-guarda.jpg" alt="Kit del Ángel de la Guarda 2027, unidades limitadas. Precio especial $35.000 hasta el 4 de diciembre. Incluye ángel de 6 cm, pincel, acrílico metalizado, velón y mini caja kraft." />
+                    </a>
+                  </figure>
+                  <figure class="promo-slide">
+                    <a href="cotizar.html?linea=Regalos%20con%20sentido">
+                      <img src="assets/promos/canasta-cuatro.jpg" alt="Oferta especial, últimas 4 unidades. Antes $40.000, hoy $35.000. Café de origen de 70 g, pocillo artesanal, velón mediano y canasta de mimbre." />
+                    </a>
+                  </figure>
+                  <figure class="promo-slide">
+                    <a href="cotizar.html?linea=Regalos%20con%20sentido">
+                      <img src="assets/promos/caja-proposito.jpg" alt="Oferta especial, 20 unidades disponibles. Antes $38.000, hoy $32.000. Caja kraft, café de origen de 70 g y dos pocillos espresso marcados. Incluye ritual y decoración." />
+                    </a>
+                  </figure>
+                  <figure class="promo-slide">
+                    <a href="cotizar.html?linea=Regalos%20con%20sentido">
+                      <img src="assets/promos/catrina.jpg" alt="Oferta especial, 8 unidades disponibles. Antes $38.000, hoy $35.000. Catrina hecha a mano, libreta de autor y bolígrafo, en dos colores." />
+                    </a>
+                  </figure>
+                  <figure class="promo-slide">
+                    <a href="cotizar.html?linea=Regalos%20con%20sentido">
+                      <img src="assets/promos/canasta-tres.jpg" alt="Oferta especial, últimas 3 unidades. Antes $50.000, hoy $38.000. Café de origen de 125 g, taza artesanal, velón mediano y canasta de mimbre." />
+                    </a>
+                  </figure>
+                </div>
+              </div>
+              <button type="button" class="promo-arrow" data-promo-next aria-label="Siguiente promoción">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+              </button>
+            </div>
+            <p class="promo-count" data-promo-count>1 / 5</p>
+          </div>
         </div>
       </section>
 
@@ -403,7 +411,7 @@
         <p class="footer-note">Café cultural · Colombia</p>
       </div>
     </footer>
-    <script src="js/site.js?v=10"></script>
-    <script src="js/motion.js?v=11"></script>
+    <script src="js/site.js?v=13"></script>
+    <script src="js/motion.js?v=12"></script>
   </body>
 </html>

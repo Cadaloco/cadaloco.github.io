@@ -85,3 +85,29 @@ function addWhatsappFloat() {
 }
 
 addWhatsappFloat();
+
+const promoCarousel = document.querySelector("[data-promo-carousel]");
+if (promoCarousel) {
+  const slides = [...promoCarousel.querySelectorAll(".promo-slide")];
+  const count = promoCarousel.querySelector("[data-promo-count]");
+  let index = 0;
+
+  const paint = () => {
+    count.textContent = `${index + 1} / ${slides.length}`;
+    slides.forEach((slide, slideIndex) => {
+      const current = slideIndex === index;
+      slide.classList.toggle("is-current", current);
+      slide.inert = !current;
+      slide.setAttribute("aria-hidden", current ? "false" : "true");
+    });
+  };
+
+  const go = (step) => {
+    index = (index + step + slides.length) % slides.length;
+    paint();
+  };
+
+  promoCarousel.querySelector("[data-promo-prev]").addEventListener("click", () => go(-1));
+  promoCarousel.querySelector("[data-promo-next]").addEventListener("click", () => go(1));
+  paint();
+}

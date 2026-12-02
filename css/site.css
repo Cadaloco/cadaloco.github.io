@@ -608,101 +608,93 @@ p {
   margin-top: 1.15rem;
 }
 
-.promo-card {
+.promo-carousel {
+  grid-column: 2 / -1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100%;
-  padding: 0.65rem 0.65rem 1rem;
-  border-radius: 1.2rem;
-  background: #fffaf6;
-  color: inherit;
-  text-align: center;
-  text-decoration: none;
+  min-width: 0;
 }
 
-.promo-card:hover {
-  background: #fff;
-}
-
-.promo-shot {
+.promo-stage {
   position: relative;
+  width: min(100%, 28rem);
+}
+
+.promo-viewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: #fffaf6;
+}
+
+.promo-track {
+  position: relative;
+}
+
+.promo-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.promo-slide.is-current {
+  position: relative;
+  opacity: 1;
+  visibility: visible;
+}
+
+.promo-slide a,
+.promo-slide img {
   display: block;
   width: 100%;
-  height: 11.2rem;
-  overflow: hidden;
-  border-radius: 0.9rem;
-  background: #f4eadf;
+  height: auto;
 }
 
-.promo-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.shot-bag img {
-  object-position: center 28%;
-}
-
-.shot-gift img {
-  object-position: center 42%;
-}
-
-.shot-station img {
-  object-position: center 62%;
-}
-
-.promo-mark {
+.promo-arrow {
   position: absolute;
-  top: 0.45rem;
-  right: 0.45rem;
-  width: 3.35rem;
-  height: 3.35rem;
-}
-
-.promo-rays {
-  position: absolute;
-  inset: -0.35rem;
-  width: calc(100% + 0.7rem);
-  height: calc(100% + 0.7rem);
-  fill: none;
-  stroke: var(--rust);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-
-.promo-badge {
-  position: absolute;
-  inset: 0.35rem;
+  top: 50%;
+  z-index: 1;
   display: grid;
   place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  background: var(--rust);
-  color: #fff;
-  font-family: var(--serif);
-  font-size: 0.92rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transform: translateY(-50%);
 }
 
-.promo-card strong {
-  margin-top: 0.8rem;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+.promo-arrow[data-promo-prev] {
+  left: 0.55rem;
 }
 
-.promo-note {
-  max-width: 18ch;
-  margin-top: 0.28rem;
-  color: var(--text);
-  font-size: 0.9rem;
-  line-height: 1.3;
+.promo-arrow[data-promo-next] {
+  right: 0.55rem;
+}
+
+.promo-arrow svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.promo-count {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-align: center;
 }
 
 .historia {
@@ -1567,8 +1559,17 @@ button[type="submit"]:hover {
     padding: 1.05rem 0.85rem 0.95rem;
   }
 
-  .promo-shot {
-    height: 13.5rem;
+  .promo-carousel {
+    grid-column: auto;
+  }
+
+  .promo-viewport {
+    width: 100%;
+  }
+
+  .promo-arrow {
+    width: 2.35rem;
+    height: 2.35rem;
   }
 
   .home-hero {
@@ -3288,7 +3289,6 @@ button[type="submit"]:hover {
   [data-animate] .rise,
   [data-animate] :is(
     .orbit,
-    .promo-card,
     .pacto-card,
     .pacto-photo,
     .shot-land,
@@ -3322,7 +3322,6 @@ button[type="submit"]:hover {
   [data-animate] .is-in .rise,
   [data-animate] :is(
     .orbit,
-    .promo-card,
     .pacto-card,
     .pacto-photo,
     .shot-land,
@@ -3439,8 +3438,10 @@ button[type="submit"]:hover {
     scroll-behavior: auto;
   }
 
-  .logo-track {
+  .logo-track,
+  .promo-track {
     animation: none;
+    transition: none;
   }
 
   .logo-row[aria-hidden="true"] {
