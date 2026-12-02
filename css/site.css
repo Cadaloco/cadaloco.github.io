@@ -653,14 +653,17 @@ p {
 }
 
 .promo-dialog {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   margin: auto;
   padding: 0;
   border: 0;
   background: transparent;
   overflow: visible;
+}
+
+.promo-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .promo-dialog .promo-dots {
