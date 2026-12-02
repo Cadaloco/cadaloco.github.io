@@ -88,26 +88,65 @@ addWhatsappFloat();
 
 const promoCarousel = document.querySelector("[data-promo-carousel]");
 if (promoCarousel) {
-  const slides = [...promoCarousel.querySelectorAll(".promo-slide")];
+  const track = promoCarousel.querySelector(".promo-track");
+  const viewport = promoCarousel.querySelector(".promo-viewport");
   const count = promoCarousel.querySelector("[data-promo-count]");
-  let index = 0;
+  const originals = [...track.querySelectorAll(".promo-slide")];
+  const total = originals.length;
+  const clone = (slide) => {
+    const copy = slide.cloneNode(true);
+    copy.dataset.clone = "true";
+    return copy;
+  };
+  track.prepend(clone(originals[total - 1]));
+  track.append(clone(originals[0]), clone(originals[1]));
 
-  const paint = () => {
-    count.textContent = `${index + 1} / ${slides.length}`;
+  let index = 1;
+  let settleTimer = 0;
+
+  const perView = () => (window.matchMedia("(max-width: 980px)").matches ? 1 : 2);
+
+  const place = (animate) => {
+    const slides = [...track.children];
+    const view = perView();
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const slideWidth = (viewport.clientWidth - gap * (view - 1)) / view;
+    slides.forEach((slide) => {
+      slide.style.width = `${slideWidth}px`;
+    });
+    const motion = animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.style.transition = motion ? "translate 0.45s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    track.style.translate = `${-index * (slideWidth + gap)}px 0`;
+    const left = (index - 1 + total) % total;
+    count.textContent = view === 1
+      ? `${left + 1} / ${total}`
+      : `${left + 1} – ${((left + 1) % total) + 1} / ${total}`;
     slides.forEach((slide, slideIndex) => {
-      const current = slideIndex === index;
-      slide.classList.toggle("is-current", current);
-      slide.inert = !current;
-      slide.setAttribute("aria-hidden", current ? "false" : "true");
+      const visible = slideIndex >= index && slideIndex < index + view;
+      slide.inert = !visible;
+      slide.setAttribute("aria-hidden", visible ? "false" : "true");
     });
   };
 
+  const settle = () => {
+    if (index === 0) index = total;
+    else if (index === total + 1) index = 1;
+    else return;
+    place(false);
+  };
+
   const go = (step) => {
-    index = (index + step + slides.length) % slides.length;
-    paint();
+    window.clearTimeout(settleTimer);
+    const before = index;
+    settle();
+    if (index !== before) void track.offsetWidth;
+    index += step;
+    place(true);
+    settleTimer = window.setTimeout(settle, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480);
   };
 
   promoCarousel.querySelector("[data-promo-prev]").addEventListener("click", () => go(-1));
   promoCarousel.querySelector("[data-promo-next]").addEventListener("click", () => go(1));
-  paint();
+  window.addEventListener("resize", () => place(false));
+  place(false);
 }

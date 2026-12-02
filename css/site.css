@@ -609,6 +609,7 @@ p {
 }
 
 .promo-carousel {
+  --promo-gap: 0.85rem;
   grid-column: 2 / -1;
   display: flex;
   flex-direction: column;
@@ -618,33 +619,25 @@ p {
 
 .promo-stage {
   position: relative;
-  width: min(100%, 28rem);
+  width: 100%;
 }
 
 .promo-viewport {
-  width: 100%;
+  width: auto;
+  margin-inline: 3.4rem;
   overflow: hidden;
-  border-radius: 1.15rem;
-  background: #fffaf6;
 }
 
 .promo-track {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--promo-gap);
+  width: max-content;
 }
 
 .promo-slide {
-  position: absolute;
-  inset: 0;
+  flex: none;
   margin: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.35s ease;
-}
-
-.promo-slide.is-current {
-  position: relative;
-  opacity: 1;
-  visibility: visible;
 }
 
 .promo-slide a,
@@ -665,18 +658,19 @@ p {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
+  background: #fffaf6;
+  color: #1a120c;
   cursor: pointer;
+  box-shadow: 0 0.2rem 0.7rem rgba(43, 23, 16, 0.14);
   transform: translateY(-50%);
 }
 
 .promo-arrow[data-promo-prev] {
-  left: 0.55rem;
+  left: 0;
 }
 
 .promo-arrow[data-promo-next] {
-  right: 0.55rem;
+  right: 0;
 }
 
 .promo-arrow svg {
@@ -1560,11 +1554,12 @@ button[type="submit"]:hover {
   }
 
   .promo-carousel {
+    --promo-gap: 0.55rem;
     grid-column: auto;
   }
 
   .promo-viewport {
-    width: 100%;
+    margin-inline: 2.6rem;
   }
 
   .promo-arrow {
