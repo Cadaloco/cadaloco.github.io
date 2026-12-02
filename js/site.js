@@ -152,24 +152,38 @@ if (promoCarousel) {
 
   const dialog = promoCarousel.closest(".promos").querySelector("[data-promo-dialog]");
   const dialogImage = dialog.querySelector("img");
+  const photos = originals.map((slide) => {
+    const image = slide.querySelector("img");
+    return { src: image.getAttribute("src"), alt: image.alt };
+  });
+  let dialogIndex = 0;
   const closeDialog = () => {
     if (dialog.open) dialog.close();
+  };
+  const showDialog = (nextIndex) => {
+    dialogIndex = (nextIndex + photos.length) % photos.length;
+    dialogImage.src = photos[dialogIndex].src;
+    dialogImage.alt = photos[dialogIndex].alt;
+    if (!dialog.open) dialog.showModal();
   };
   track.addEventListener("click", (event) => {
     const anchor = event.target.closest("a");
     if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    const image = anchor.querySelector("img");
-    dialogImage.src = image.currentSrc || image.src;
-    dialogImage.alt = image.alt;
-    dialog.showModal();
+    const src = anchor.querySelector("img").getAttribute("src");
+    const found = photos.findIndex((photo) => photo.src === src);
+    showDialog(found === -1 ? 0 : found);
   });
+  dialog.querySelector("[data-dialog-prev]").addEventListener("click", () => showDialog(dialogIndex - 1));
+  dialog.querySelector("[data-dialog-next]").addEventListener("click", () => showDialog(dialogIndex + 1));
   dialog.querySelector("[data-promo-close]").addEventListener("click", closeDialog);
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) closeDialog();
   });
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeDialog();
+    if (event.key === "ArrowLeft") showDialog(dialogIndex - 1);
+    if (event.key === "ArrowRight") showDialog(dialogIndex + 1);
   });
   dialog.addEventListener("close", () => {
     dialogImage.removeAttribute("src");

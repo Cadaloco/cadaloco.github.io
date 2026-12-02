@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&family=Outfit:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/site.css?v=140" />
+    <link rel="stylesheet" href="css/site.css?v=141" />
   </head>
   <body class="home" data-animate>
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -216,10 +216,16 @@
         </div>
         <dialog class="promo-dialog" data-promo-dialog>
           <div class="promo-dialog-frame">
+            <button type="button" class="promo-arrow" data-dialog-prev aria-label="Promoción anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+            </button>
             <button type="button" class="promo-dialog-close" data-promo-close aria-label="Cerrar" autofocus>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" /></svg>
             </button>
             <img alt="" />
+            <button type="button" class="promo-arrow" data-dialog-next aria-label="Siguiente promoción">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+            </button>
           </div>
         </dialog>
       </section>
@@ -419,7 +425,7 @@
         <p class="footer-note">Café cultural · Colombia</p>
       </div>
     </footer>
-    <script src="js/site.js?v=17"></script>
+    <script src="js/site.js?v=18"></script>
     <script src="js/motion.js?v=12"></script>
   </body>
 </html>

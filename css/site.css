@@ -667,6 +667,14 @@ p {
   position: relative;
 }
 
+.promo-dialog .promo-arrow[data-dialog-prev] {
+  left: -3.6rem;
+}
+
+.promo-dialog .promo-arrow[data-dialog-next] {
+  right: -3.6rem;
+}
+
 .promo-dialog img {
   display: block;
   width: auto;
@@ -1630,6 +1638,14 @@ button[type="submit"]:hover {
   .promo-arrow {
     width: 2.35rem;
     height: 2.35rem;
+  }
+
+  .promo-dialog .promo-arrow[data-dialog-prev] {
+    left: 0.55rem;
+  }
+
+  .promo-dialog .promo-arrow[data-dialog-next] {
+    right: 0.55rem;
   }
 
   .home-hero {
